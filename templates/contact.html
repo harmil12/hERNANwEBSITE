@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Hernani Appliances</title>
+  <style>
+    /* --- HERNANI APPLIANCES UNIFIED STYLES --- */
+    :root {
+        /* Colors: Blue for primary, Red for emphasis, etc. */
+        --primary: #007bff; /* Blue for the main accent (Header/Buttons) */
+        --secondary: #6c757d;
+        --success-color: #28a745; /* Green */
+        --danger-color: #dc3545; /* Red */
+        --light-bg: #ffffff;
+        --dark-bg: #f4f4f4; /* Light background */
+        --text-color: #343a40;
+        --muted: #8c8c8c;
+        --border-color: #dee2e6;
+        --card-bg: #ffffff;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--dark-bg);
+        color: var(--text-color);
+    }
+    .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+    /* HEADER STYLES */
+    header {
+        background-color: var(--primary);
+        color: var(--light-bg);
+        padding: 1.5rem 0;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+    }
+    header p {
+        margin: 0.5rem 0 0;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+    /* NAVIGATION STYLES */
+    nav {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        padding: 0 1rem;
+    }
+    nav .links {
+        display: flex;
+        justify-content: flex-start; /* Aligned left for nav links */
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    nav .links a {
+        color: var(--text-color);
+        text-decoration: none;
+        padding: 0.75rem 1rem;
+        display: inline-block;
+        transition: color 0.3s;
+    }
+    nav .links a:hover, nav .links .active-link {
+        color: var(--primary);
+        font-weight: bold;
+        border-bottom: 3px solid var(--primary); /* Accent line for active link */
+        padding-bottom: calc(0.75rem - 3px);
+    }
+
+    /* --- CONTACT SECTION SPECIFIC STYLES --- */
+    .contact-section {
+        padding: 2rem 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .section-heading {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .section-title {
+        color: var(--primary);
+        font-size: 2rem;
+    }
+    .section-description {
+        color: var(--secondary);
+    }
+
+    .contact-main-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: flex-start;
+    }
+
+    .contact-card {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+    }
+
+    .info-container-heading {
+        color: var(--text-color);
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 10px;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    /* FORM STYLES */
+    .form-group {
+        margin-bottom: 15px;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: var(--text-color);
+    }
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 1rem;
+        background-color: var(--dark-bg);
+        color: var(--text-color);
+        transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+    }
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+    .submit-button {
+        background-color: var(--success-color);
+        color: var(--light-bg);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: bold;
+        transition: background-color 0.3s;
+        width: 100%;
+    }
+    .submit-button:hover {
+        background-color: #1e7e34;
+    }
+
+    /* INFO STYLES */
+    .contact-info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+    }
+    .info-icon {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-right: 15px;
+        padding-top: 5px;
+    }
+    .info-content h3 {
+        margin: 0 0 5px 0;
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+    .info-content p, .info-content a {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--text-color);
+        text-decoration: none;
+    }
+    .info-content a:hover {
+        text-decoration: underline;
+        color: var(--primary);
+    }
+
+    /* SUCCESS MESSAGE STYLES */
+    #success-message {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        margin-top: 30px;
+        border: 2px solid var(--success-color);
+        background-color: #e9f7ef;
+        color: var(--text-color);
+        border-radius: 8px;
+    }
+    #success-message h2 {
+        color: var(--success-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+    }
+    .success-icon {
+        width: 30px;
+        height: 30px;
+        stroke: var(--success-color);
+        margin-right: 10px;
+    }
+    #success-message p {
+        margin-top: 15px;
+        font-size: 1.1rem;
+    }
+
+    /* --- MODAL STYLES (Unified) --- */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-content {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border: 1px solid var(--border-color);
+        width: 90%;
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px 0 rgba(0,0,0,0.2);
+    }
+    .modal-content h2 {
+        color: var(--primary);
+        margin-top: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    .input-group {
+        margin-bottom: 15px;
+    }
+    .input-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    .input-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        box-sizing: border-box;
+        background-color: var(--dark-bg);
+        color: var(--text-color);
+    }
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    .modal-actions button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .modal-actions button:last-child {
+        background-color: var(--primary);
+        color: var(--light-bg);
+    }
+    .modal-actions button:first-child {
+        background-color: var(--secondary);
+        color: var(--light-bg);
+    }
+
+    /* RESPONSIVENESS */
+    @media (max-width: 768px) {
+        .contact-main-grid {
+            grid-template-columns: 1fr;
+        }
+        .contact-form-container {
+            order: 2; /* Form last on mobile */
+        }
+        .contact-info-wrapper {
+            order: 1; /* Info first on mobile */
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hernani Appliances</h1>
+    <p>Modern living, smart choices</p>
+  </header>
+
+  <nav>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/contact" class="active-link">Contact</a>
+    </div>
+  </nav>
+
+  <section class="contact-section">
+    <div class="section-heading">
+      <h2 class="section-title">Get In Touch With Us 📞</h2>
+      <p class="section-description">We’d love to hear from you! Send us your questions, service requests, or feedback below.</p>
+    </div>
+
+    <div id="contact-form-wrapper" class="contact-main-grid">
+
+      <div class="contact-card contact-form-container">
+        <h2 class="info-container-heading">Send Us a Message</h2>
+        <form id="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="HERNANA DELA TUKOSITA">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="Hernanioy@gmail.com">
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required placeholder="Product Inquiry or Service Request">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" required placeholder="Type your message or concern here..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">Submit Message</button>
+        </form>
+      </div>
+
+      <div class="contact-card contact-info-wrapper">
+        <h2 class="info-container-heading">Our Contact Information</h2>
+        <div class="contact-info-list">
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div class="info-content">
+              <h3>Call Us</h3>
+              <a href="tel:+639914524827">+63 991 452 4827</a>
+              <p>Mon - Sat: 8:00 AM - 6:00 PM</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div class="info-content">
+              <h3>Email Us</h3>
+              <a href="mailto:hernani.appliances@gmail.com">hernani.appliances@gmail.com</a>
+              <p>We respond within 24 hours on weekdays.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-content">
+              <h3>Visit Our Store</h3>
+              <p>Brgy. Sitio Tulay, Hernani, Eastern BJMP</p>
+              <p>CEBU, 6046</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="success-message" class="success-message">
+      <h2>
+        <svg class="success-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        Message Sent Successfully!
+      </h2>
+      <p>Thank you for reaching out! Our team will get back to you shortly via the contact details you provided.</p>
+    </div>
+  </section>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="loginUser">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPass">
+      </div>
+      <div class="modal-actions">
+        <button onclick="hideModal('loginModal')">Close</button>
+        <button>Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <h2>Sign Up</h2>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="signupUser">
+      </div>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="signupPass">
+      </div>
+      <div class="modal-actions">
+        <button onclick="hideModal('signupModal')">Close</button>
+        <button>Register</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // MODAL CONTROLS
+    function showModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function hideModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // FORM HANDLER
+    document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('contact-form-wrapper').style.display = 'none';
+      document.getElementById('success-message').style.display = 'block';
+      document.getElementById('success-message').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+
+</body>
+</html>

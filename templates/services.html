@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services - Hernani Appliances</title>
+  <style>
+    /* --- HERNANI APPLIANCES UNIFIED STYLES --- */
+    :root {
+        /* Colors: Blue for primary, Red for emphasis, etc. */
+        --primary: #007bff; /* Blue for the main accent (Header/Buttons) */
+        --secondary: #6c757d;
+        --success-color: #28a745; /* Green */
+        --danger-color: #dc3545; /* Red */
+        --light-bg: #ffffff;
+        --dark-bg: #f4f4f4; /* Light background */
+        --text-color: #343a40;
+        --muted: #8c8c8c;
+        --border-color: #dee2e6;
+        --card-bg: #ffffff;
+    }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--dark-bg);
+        color: var(--text-color);
+    }
+    .container {
+        width: 95%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+    /* HEADER STYLES */
+    header {
+        background-color: var(--primary);
+        color: var(--light-bg);
+        padding: 1.5rem 0;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+    }
+    header p {
+        margin: 0.5rem 0 0;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+    /* NAVIGATION STYLES */
+    nav {
+        background-color: var(--card-bg);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        padding: 0 1rem;
+    }
+    nav .links {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    nav .links a {
+        color: var(--text-color);
+        text-decoration: none;
+        padding: 0.75rem 1rem;
+        display: inline-block;
+        transition: color 0.3s;
+    }
+    nav .links a:hover, nav .links .active-link {
+        color: var(--primary);
+        font-weight: bold;
+        border-bottom: 3px solid var(--primary); /* Accent line for active link */
+        padding-bottom: calc(0.75rem - 3px);
+    }
+
+    /* --- SERVICES SECTION SPECIFIC STYLES --- */
+    .services-section {
+        padding: 2rem 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .section-heading {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .section-title {
+        color: var(--primary);
+        font-size: 2rem;
+    }
+    .section-description {
+        color: var(--secondary);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .service-card {
+        background-color: var(--card-bg);
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid var(--border-color);
+        text-align: center;
+        transition: transform 0.3s, border-color 0.3s;
+    }
+    .service-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+    }
+
+    .service-icon-container {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+    }
+
+    .service-card h3 {
+        color: var(--text-color);
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .service-card p {
+        color: var(--secondary);
+        font-size: 0.95rem;
+        min-height: 50px; /* Ensures even height */
+    }
+
+    .service-details {
+        display: inline-block;
+        margin-top: 15px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+    .service-details:hover {
+        color: #0056b3;
+    }
+
+    /* TOAST NOTIFICATION STYLES */
+    #notification-toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: var(--primary);
+        color: var(--light-bg);
+        text-align: center;
+        border-radius: 4px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1000;
+        left: 50%;
+        bottom: 30px;
+        transform: translateX(-50%);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    #notification-toast.show {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* --- MODAL STYLES (Unified) --- */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+        align-items: center;
+        justify-content: center;
+    }
+    .modal-content {
+        background-color: var(--card-bg);
+        padding: 30px;
+        border: 1px solid var(--border-color);
+        width: 90%;
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px 0 rgba(0,0,0,0.2);
+    }
+    .modal-content h2 {
+        color: var(--primary);
+        margin-top: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+    .input-group {
+        margin-bottom: 15px;
+    }
+    .input-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+    .input-group input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        box-sizing: border-box;
+        background-color: var(--dark-bg);
+        color: var(--text-color);
+    }
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+    }
+    .modal-actions button {
+        padding: 8px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .modal-actions button:last-child {
+        background-color: var(--primary);
+        color: var(--light-bg);
+    }
+    .modal-actions button:first-child {
+        background-color: var(--secondary);
+        color: var(--light-bg);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hernani Appliances</h1>
+    <p>Modern living, smart choices</p>
+  </header>
+
+  <nav>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/services" class="active-link">Services</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="services-section">
+    <div class="section-heading">
+      <h2 class="section-title">Our Services ⚙️</h2>
+      <p class="section-description">We go beyond selling — Hernani Appliances provides quality services to keep your home running smoothly.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon-container">🔧</div>
+        <h3>Appliance Installation</h3>
+        <p>Professional installation for refrigerators, washing machines, air conditioners, and other major appliances — safe, fast, and reliable.</p>
+        <a onclick="showServiceDetails('Appliance Installation')" class="service-details">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-container">🧰</div>
+        <h3>Maintenance & Cleaning</h3>
+        <p>Extend the life of your appliances with our cleaning, filter replacement, and maintenance packages for optimal performance.</p>
+        <a onclick="showServiceDetails('Maintenance & Cleaning')" class="service-details">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-container">⚡</div>
+        <h3>Repair & Diagnostics</h3>
+        <p>Expert troubleshooting and repair for refrigerators, washing machines, fans, and small electronics — handled by certified technicians.</p>
+        <a onclick="showServiceDetails('Repair & Diagnostics')" class="service-details">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-container">💨</div>
+        <h3>Aircon Cleaning & Servicing</h3>
+        <p>Keep your home cool and efficient with our complete air conditioning cleaning, leak testing, and refrigerant recharging service.</p>
+        <a onclick="showServiceDetails('Aircon Cleaning & Servicing')" class="service-details">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-container">🚚</div>
+        <h3>Delivery & Setup</h3>
+        <p>We offer secure delivery and on-site setup for all your appliance purchases — ensuring they’re ready to use right away.</p>
+        <a onclick="showServiceDetails('Delivery & Setup')" class="service-details">Learn More →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon-container">📞</div>
+        <h3>Customer Support</h3>
+        <p>Our friendly support team is always available to assist you with product guidance, warranty inquiries, or service scheduling.</p>
+        <a onclick="showServiceDetails('Customer Support')" class="service-details">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="notification-toast"></div>
+
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="loginUser">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPass">
+      </div>
+      <div class="modal-actions">
+        <button onclick="hideModal('loginModal')">Close</button>
+        <button>Login</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <h2>Sign Up</h2>
+      <div class="input-group">
+        <label>Username</label>
+        <input type="text" id="signupUser">
+      </div>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="signupPass">
+      </div>
+      <div class="modal-actions">
+        <button onclick="hideModal('signupModal')">Close</button>
+        <button>Register</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function hideModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function showServiceDetails(serviceName) {
+      const toast = document.getElementById('notification-toast');
+      toast.textContent = `For detailed pricing and booking for ${serviceName}, please contact Hernani Appliances!`;
+      toast.classList.add('show');
+      // Hide the toast after 4 seconds
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+  </script>
+
+</body>
+</html>
